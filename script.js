@@ -907,3 +907,43 @@ window.addEventListener(
 );
 
 updateFixedPageTop();
+
+/* App-style guide navigation */
+(() => {
+ const main=document.querySelector('main#top');
+ if(!main)return;
+ const sections=[...main.querySelectorAll('section')].filter(x=>!x.parentElement.closest('section'));
+ const groups={top:['event','type','about'],music:['music'],members:['members'],live:['live','faq'],benefits:['benefits']};
+ const subs=['cheki','goods','voice','chinchiro','lottery'];
+ const nav=[...document.querySelectorAll('.bottom-nav a')];
+ let active='',sub='cheki';
+ const groupFor=id=>subs.includes(id)?'benefits':id==='call-guide'?'live':Object.keys(groups).find(k=>k===id||groups[k].includes(id));
+ function render(id,scroll=true,track=true){
+ const group=groupFor(id)||'top';
+ if(subs.includes(id))sub=id;
+ sections.forEach(el=>{
+ const owner=groupFor(el.id)||(el.classList.contains('final-cta')?'live':'top');
+ el.hidden=owner!==group;
+ if(!el.hidden)el.querySelectorAll('[data-reveal]').forEach(x=>x.classList.add('is-visible'));
+ });
+ document.querySelectorAll('.guide-subpanel').forEach(el=>el.hidden=el.id!==sub);
+ document.querySelectorAll('.guide-subnav a').forEach(el=>{const on=el.hash==='#'+sub;el.classList.toggle('is-active',on);if(on)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current');});
+ nav.forEach(el=>{const on=el.hash==='#'+group;el.classList.toggle('is-active',on);if(on)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
+ if(track&&typeof window.gtag==='function')window.gtag('event','guide_tab_view',{guide_tab:group,guide_subtab:group==='benefits'?sub:''});
+ active=group;
+ if(scroll){const target=document.getElementById(id);const deep=['event','type','about','faq','call-guide'].includes(id);window.scrollTo({top:deep&&target?Math.max(0,target.getBoundingClientRect().top+window.scrollY-(document.querySelector('.site-header')?.offsetHeight||0)-12):0,behavior:'instant'});}
+ }
+ document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="#"]');if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ const id=link.hash.slice(1);if(!groupFor(id))return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(typeof closeMobileMenu==='function')closeMobileMenu();
+ if(typeof closeVideoModal==='function'&&document.body.classList.contains('is-modal-open'))closeVideoModal();
+ if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+ render(id);
+ },true);
+ window.addEventListener('popstate',()=>render(location.hash.slice(1)||'top'));
+ window.addEventListener('hashchange',()=>render(location.hash.slice(1)||'top',true,false));
+ document.documentElement.classList.add('guide-tabs');
+ render(location.hash.slice(1)||'top',!!location.hash,false);
+})();
