@@ -948,3 +948,6 @@ updateFixedPageTop();
  document.documentElement.classList.add('guide-tabs');
  render(location.hash.slice(1)||'top',!!location.hash,false);
 })();
+
+/* Ticket launch -> live countdown (JST) */
+(()=>{const label=document.getElementById('countdown-label'),digits=document.getElementById('countdown-digits');if(!label||!digits)return;const cells=[0,1,2,3].map(i=>document.getElementById('countdown-'+i));const launch=Date.parse('2026-12-02T21:00:00+09:00'),start=Date.parse('2027-05-01T17:00:00+09:00'),day=Date.parse('2027-05-01T00:00:00+09:00'),nextDay=Date.parse('2027-05-02T00:00:00+09:00');function tick(){const now=Date.now();if(now>=start){label.textContent=now<nextDay?'本日開催！ 開演時刻を迎えました':'2027年5月1日 開催日を迎えました';digits.hidden=true;return;}label.textContent=now<launch?'チケット受付開始まで':now>=day?'本日開催！ 開演まで':'ワンマン開演まで';let n=Math.ceil(((now<launch?launch:start)-now)/1000);const values=[Math.floor(n/86400),Math.floor(n%86400/3600),Math.floor(n%3600/60),n%60];cells.forEach((el,i)=>{if(el)el.textContent=String(values[i]).padStart(2,'0')});digits.hidden=false;}tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick);})();
