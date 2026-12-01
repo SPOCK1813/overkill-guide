@@ -3832,3 +3832,8 @@ body{
 .guide-poster img{display:block;width:100%;height:auto;max-width:760px;margin:auto;border-radius:6px}
 .guide-poster small{display:block;margin-top:6px}
 .guide-note{font-size:13px;margin:20px 0;color:#bcbcc5}
+
+/* Square member portraits: preserve full composition */
+.member-card__visual img.member-photo{display:block;width:100%;height:auto;min-height:0;aspect-ratio:1/1;object-fit:contain;object-position:center;transform:none}
+.member-card:hover .member-card__visual img.member-photo{transform:none}
+.member-card__visual::after{display:none}
