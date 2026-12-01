@@ -767,7 +767,8 @@ const shouldAutoOpenIntro = () => {
 const autoOpenIntro = () => {
   if (!videoModal) return;
 
-  if (!shouldAutoOpenIntro()) return;
+  // Intro autoplay temporarily paused until new footage is ready.
+  return;
 
   window.setTimeout(() => {
     openVideoModal({
