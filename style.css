@@ -3846,3 +3846,6 @@ body{
 
 /* Larger ticket tap target */
 .hero .live-countdown__link{display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:8px 12px;font-size:13px;font-weight:800;background:#a91e39;color:#fff!important;border-color:#d23b50;border-radius:7px}
+
+/* Keep benefits category tabs on one row */
+.guide-subnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.guide-subnav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 2px;box-sizing:border-box;font-size:clamp(10px,3vw,14px);white-space:nowrap;text-align:center}
